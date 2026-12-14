@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f1f1a">
+  <title>Psst… a question for you 🐾</title>
+  <meta name="description" content="Open it. The puppy insists.">
+  <meta property="og:title" content="Psst… I have a question for you 🐾">
+  <meta property="og:description" content="Open it. The puppy insists.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/ask.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 64 64"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="13" cy="27" rx="6" ry="8" transform="rotate(-18 13 27)"/><ellipse cx="24.5" cy="15" rx="6" ry="8.5" transform="rotate(-6 24.5 15)"/><ellipse cx="39.5" cy="15" rx="6" ry="8.5" transform="rotate(6 39.5 15)"/><ellipse cx="51" cy="27" rx="6" ry="8" transform="rotate(18 51 27)"/></symbol>
+  </svg>
+
+  <!-- string lights + snow: decoration only -->
+  <svg class="garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <path d="M-20 8 Q80 58 180 12 T380 12 T580 12 T780 12 T980 12 T1180 12 T1380 12" fill="none" stroke="#3b5a50" stroke-width="2"/>
+  </svg>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main>
+    <!-- 1 · the question -->
+    <section class="screen ask" id="ask" data-screen aria-labelledby="ask-title">
+      <figure class="arch" data-in>
+        <img src="assets/img/ask.webp" width="1000" height="750" alt="A golden retriever puppy resting its paws on a wooden ledge, looking up with big hopeful eyes">
+        <figcaption class="sticker">asking for a friend <em>(me)</em></figcaption>
+      </figure>
+      <div class="ask-copy">
+        <p class="eyebrow" data-in><span id="hey">Hey you</span> · December 2026</p>
+        <h1 id="ask-title" tabindex="-1" data-in>Will you go on a <em>date</em> with me?</h1>
+        <p class="lede" data-in>This little one is asking on my behalf. No&nbsp;pressure. (Some&nbsp;pressure.)</p>
+        <div class="answer" data-in>
+          <button class="btn btn-yes" id="yes" type="button">Yes</button>
+          <span class="no-slot"><button class="btn btn-no" id="no" type="button">No</button></span>
+        </div>
+        <p class="sr-only" id="no-say" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 2 · yay -->
+    <section class="screen" id="yay" data-screen hidden aria-labelledby="yay-title">
+      <figure class="arch arch-tall" data-in>
+        <img src="assets/img/yes.webp" width="668" height="1000" alt="A corgi puppy standing on its hind legs with its tongue out, absolutely thrilled">
+      </figure>
+      <h1 id="yay-title" tabindex="-1" data-in>Best answer.<br><em>Obviously.</em></h1>
+      <p class="lede" data-in>Three tiny questions and we've got ourselves a plan.</p>
+      <button class="btn btn-yes" type="button" data-go="idea" data-in>Let's plan it →</button>
+    </section>
+
+    <!-- 3 · date idea -->
+    <section class="screen step" id="idea" data-screen hidden aria-labelledby="idea-title">
+      <div class="step-head" data-in>
+        <div class="paws" data-step="1"></div>
+        <p class="bubble"><img src="assets/img/yes.webp" alt="" width="44" height="44">Where are we going?</p>
+      </div>
+      <h2 id="idea-title" tabindex="-1" data-in>Pick a <em>date idea</em></h2>
+      <fieldset class="grid-ideas" data-in><legend class="sr-only">Date idea</legend></fieldset>
+      <div class="nav" data-in>
+        <button class="btn btn-yes" type="button" data-go="when" data-need="idea">Next →</button>
+      </div>
+      <p class="hint" role="status"></p>
+    </section>
+
+    <!-- 4 · day + time -->
+    <section class="screen step" id="when" data-screen hidden aria-labelledby="when-title">
+      <div class="step-head" data-in>
+        <div class="paws" data-step="2"></div>
+        <p class="bubble"><img src="assets/img/snow.webp" alt="" width="44" height="44">I cleared my calendar.</p>
+      </div>
+      <h2 id="when-title" tabindex="-1" data-in>When are you <em>free?</em></h2>
+      <fieldset class="days" data-in><legend>Day</legend><div class="day-row"></div></fieldset>
+      <fieldset class="times" data-in><legend>Time</legend><div class="chip-row"></div></fieldset>
+      <div class="nav" data-in>
+        <button class="btn btn-ghost" type="button" data-go="idea">← Back</button>
+        <button class="btn btn-yes" type="button" data-go="food" data-need="day time">Next →</button>
+      </div>
+      <p class="hint" role="status"></p>
+    </section>
+
+    <!-- 5 · food -->
+    <section class="screen step" id="food" data-screen hidden aria-labelledby="food-title">
+      <div class="step-head" data-in>
+        <div class="paws" data-step="3"></div>
+        <p class="bubble"><img src="assets/img/treat.webp" alt="" width="44" height="44">The most important question.</p>
+      </div>
+      <h2 id="food-title" tabindex="-1" data-in>What are we <em>eating?</em></h2>
+      <fieldset class="foods" data-in><legend class="sr-only">Food</legend><div class="chip-row"></div></fieldset>
+      <label class="field" data-in>Or tell me what you're craving
+        <input id="food-other" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Flammkuchen">
+      </label>
+      <div class="nav" data-in>
+        <button class="btn btn-ghost" type="button" data-go="when">← Back</button>
+        <button class="btn btn-yes" type="button" data-go="summary" data-need="food">See the plan →</button>
+      </div>
+      <p class="hint" role="status"></p>
+    </section>
+
+    <!-- 6 · summary -->
+    <section class="screen step" id="summary" data-screen hidden aria-labelledby="summary-title">
+      <div class="step-head" data-in>
+        <div class="paws" data-step="4"></div>
+      </div>
+      <h2 id="summary-title" tabindex="-1" data-in>Here's <em>the plan</em></h2>
+      <article class="ticket" data-in>
+        <div class="ticket-head">
+          <p class="ticket-kicker">Admit two</p>
+          <p class="ticket-names" id="names">You <em>&amp;</em> me</p>
+        </div>
+        <div class="stamp"><img src="assets/img/ask.webp" alt="" width="1000" height="750"></div>
+        <dl>
+            <div><dt>What</dt><dd id="s-idea"></dd><button class="edit" type="button" data-go="idea" aria-label="Change the date idea">Change</button></div>
+            <div><dt>When</dt><dd id="s-when"></dd><button class="edit" type="button" data-go="when" aria-label="Change the day or time">Change</button></div>
+            <div><dt>Food</dt><dd id="s-food"></dd><button class="edit" type="button" data-go="food" aria-label="Change the food">Change</button></div>
+        </dl>
+      </article>
+      <label class="field" data-in><span>Anything else you want to tell me? <span class="opt-label">(optional)</span></span>
+        <textarea id="note" rows="2" maxlength="300" placeholder="e.g. I'm bringing my competitive side"></textarea>
+      </label>
+      <div class="send" data-in>
+        <button class="btn btn-yes btn-wide" id="send" type="button">Send it to <span class="from">me</span> 🐾</button>
+        <p class="status" id="status" role="status"></p>
+        <p class="via">or send it via
+          <button type="button" data-via="whatsapp">WhatsApp</button>
+          <button type="button" data-via="email">Email</button>
+          <button type="button" data-via="share">Share</button>
+          <button type="button" data-via="copy">Copy text</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- 7 · sent -->
+    <section class="screen" id="sent" data-screen hidden aria-labelledby="sent-title">
+      <figure class="arch arch-tall" data-in>
+        <img src="assets/img/glow.webp" width="750" height="1000" alt="A golden retriever glowing in warm evening sunlight, looking off into the distance">
+      </figure>
+      <h1 id="sent-title" tabindex="-1" data-in>It's a <em>date.</em></h1>
+      <p class="lede" data-in id="sent-when"></p>
+      <p class="lede small" data-in>Can't wait. Neither can this one. 🐾</p>
+      <button class="btn btn-ghost" type="button" data-go="summary" data-in>← Back to the plan</button>
+    </section>
+  </main>
+
+  <footer>
+    <details>
+      <summary>Photo credits</summary>
+      <ul>
+        <li>Golden retriever puppy: <a href="https://commons.wikimedia.org/wiki/File:Callie_the_golden_retriever_puppy.jpg">MichaelMcPhee</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+        <li>Corgi puppy: <a href="https://commons.wikimedia.org/wiki/File:Fawn_and_white_Welsh_Corgi_puppy_standing_on_rear_legs_and_sticking_out_the_tongue.jpg">Huoadg5888</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+        <li>Dog in the snow: <a href="https://commons.wikimedia.org/wiki/File:%22What%27s_..._this_white_stuff%3F%22_(53475485677).jpg">Patrick Henry</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+        <li>Golden retrievers (treat, sunset): <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_5767.jpg">Dietmar Rabich</a> and <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_6055.jpg">Dietmar Rabich</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>All photos via Wikimedia Commons, resized. Font: Instrument Serif (SIL OFL).</li>
+      </ul>
+    </details>
+  </footer>
+
+  <noscript><p class="noscript">This invitation needs JavaScript switched on. The puppy insists.</p></noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
