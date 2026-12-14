@@ -26,7 +26,7 @@ const IDEAS = [
 ];
 const TIMES = [["12:30", "Lunch"], ["15:00", "Afternoon"], ["17:00", "Lights on ✨"], ["19:00", "Dinner"], ["flex", "I'm flexible"]];
 const CUISINES = [
-  { id: "indian", icon: "🍛", name: "Indian", dishes: ["Butter chicken", "Biryani", "Masala dosa", "Paneer tikka", "Street-food chaat", "A big thali"] },
+  { id: "indian", icon: "🍛", name: "Indian", dishes: ["Chole bhature", "Amritsari kulche", "Butter chicken with naan", "Dal makhani", "Shahi paneer", "Paneer tikka", "Tandoori platter", "Rajma chawal", "Golgappe and chaat", "Biryani", "Chai and samosa"] },
   { id: "japanese", icon: "🍣", name: "Japanese", dishes: ["Sushi", "Ramen", "Katsu curry", "Gyoza", "Okonomiyaki"] },
   { id: "italian", icon: "🍝", name: "Italian", dishes: ["Pizza", "Fresh pasta", "Risotto", "Lasagne", "Burrata and bread"] },
   { id: "mexican", icon: "🌮", name: "Mexican", dishes: ["Tacos", "Burritos", "Quesadillas", "Nachos to share", "Enchiladas"] },
@@ -34,10 +34,10 @@ const CUISINES = [
   { id: "korean", icon: "🍲", name: "Korean", dishes: ["Korean BBQ", "Bibimbap", "Fried chicken", "Tteokbokki", "Kimchi stew"] },
   { id: "chinese", icon: "🥟", name: "Chinese", dishes: ["Dumplings", "Hot pot", "Dim sum", "Peking duck", "Mapo tofu"] },
   { id: "vietnamese", icon: "🍜", name: "Vietnamese", dishes: ["Pho", "Banh mi", "Summer rolls", "Bun cha"] },
-  { id: "mezze", icon: "🥙", name: "Middle Eastern", dishes: ["Mezze platter", "Shawarma", "Falafel", "Hummus and warm bread"] },
+  { id: "mezze", icon: "🥙", name: "Middle Eastern", dishes: ["Berlin döner", "Mezze platter", "Shawarma", "Falafel", "Hummus and warm bread"] },
   { id: "german", icon: "🥨", name: "German", dishes: ["Käsespätzle", "Schnitzel", "Flammkuchen", "Currywurst"] },
   { id: "burgers", icon: "🍔", name: "Burgers", dishes: ["Classic cheeseburger", "Smash burger", "Veggie burger", "Loaded fries"] },
-  { id: "dessert", icon: "🧇", name: "Just dessert", dishes: ["Crêpes", "Waffles", "Gelato", "Cheesecake", "Gulab jamun"] },
+  { id: "dessert", icon: "🧇", name: "Just dessert", dishes: ["Crêpes", "Waffles", "Gelato", "Cheesecake", "Gulab jamun", "Jalebi with rabri"] },
 ];
 const SPICE = [["0", "🥛", "No heat"], ["1", "🌶️", "A little kick"], ["2", "🌶️🌶️", "Proper spicy"], ["3", "🔥", "Bring the fire"]];
 const NO_LINES = ["No", "Are you sure?", "Really sure?", "Think again 🥺", "The puppy is watching", "Last chance!", "That's a bit mean", "Puppy is crying 😢", "Can't catch me", "Just press Yes 🐾"];
