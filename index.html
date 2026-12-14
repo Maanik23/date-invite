@@ -9,6 +9,14 @@
   <meta name="description" content="Open it. The puppy insists.">
   <meta property="og:title" content="Psst… I have a question for you 🐾">
   <meta property="og:description" content="Open it. The puppy insists.">
+  <!-- link preview in DMs: scrapers need the live site's absolute URL -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maanik23.github.io/date-invite/">
+  <meta property="og:image" content="https://maanik23.github.io/date-invite/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A golden retriever puppy peeking over a wooden ledge">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
   <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/ask.webp" as="image">
@@ -126,6 +134,7 @@
       <div class="send" data-in>
         <button class="btn btn-yes btn-wide" id="send" type="button">Send it to <span class="from">me</span> 🐾</button>
         <p class="status" id="status" role="status"></p>
+        <textarea class="share-text" id="share-text" rows="9" readonly hidden aria-label="Your answer, ready to copy"></textarea>
         <p class="via">or send it via
           <button type="button" data-via="whatsapp">WhatsApp</button>
           <button type="button" data-via="email">Email</button>
@@ -142,6 +151,7 @@
       </figure>
       <h1 id="sent-title" tabindex="-1" data-in>It's a <em>date.</em></h1>
       <p class="lede" data-in id="sent-when"></p>
+      <p class="sent-note" data-in id="sent-note"></p>
       <p class="lede small" data-in>Can't wait. Neither can this one. 🐾</p>
       <button class="btn btn-ghost" type="button" data-go="summary" data-in>← Back to the plan</button>
     </section>

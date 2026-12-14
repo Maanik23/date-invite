@@ -61,15 +61,20 @@ function pickSpot(view, size, avoid, rand = Math.random) {
   return spot; // tiny screen: accept an overlap rather than loop forever
 }
 
+/** The text she sends him (Insta DMs show plain text, so layout is emoji + line breaks only). */
 function buildMessage(p) {
-  const idea = IDEAS.find((i) => i.id === p.idea);
+  const idea = IDEAS.find((i) => i.id === p.idea) || { icon: "📍", title: p.idea };
+  const food = FOODS.find(([, f]) => f === p.food);
+  const [y, m, d] = p.day.split("-").map(Number);
   return [
-    "Yes! 🐾 Here's our date:",
-    `• What: ${idea ? idea.title : p.idea}`,
-    `• When: ${whenText(p)}`,
-    `• Food: ${p.food}`,
-    p.note && `• Note: ${p.note}`,
-  ].filter(Boolean).join("\n");
+    "🐶 YES! It's a date",
+    "",
+    `${idea.icon} What: ${idea.title}`,
+    `📅 When: ${fmt(new Date(y, m - 1, d), { weekday: "long", day: "numeric", month: "long" })}`,
+    `⏰ Time: ${p.time === "flex" ? "flexible, you pick" : p.time}`,
+    `${food ? food[0] : "🍽️"} Food: ${p.food}`,
+    ...(p.note ? ["", `💬 ${p.note}`] : []),
+  ].join("\n");
 }
 
 function init() {
@@ -230,15 +235,26 @@ function init() {
   /** Opens one way of sending. Resolves true when she has (probably) sent it. */
   async function via(kind) {
     const msg = message();
+    $("#sent-note").textContent = "";
     if (kind === "whatsapp") { window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"); return true; }
     if (kind === "email") { location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Our date 🐾")}&body=${encodeURIComponent(msg)}`; return true; }
     if (kind === "share") {
       try { await navigator.share({ text: msg }); return true; }
       catch (err) { if (err.name === "AbortError") return false; } // anything else: fall through to copy
     }
-    try { await navigator.clipboard.writeText(msg); status("Copied! Paste it into a message to me 🐾"); }
-    catch { status("Couldn't copy. A screenshot works too 📸"); }
-    return false;
+    try {
+      await navigator.clipboard.writeText(msg);
+      $("#sent-note").textContent = "📋 Your answer is copied. Now paste it in our Insta chat 💬";
+      return true;
+    } catch {
+      // some in-app browsers (Instagram's included) can block the clipboard: show the text so she can copy it by hand
+      const box = $("#share-text");
+      box.hidden = false;
+      box.value = msg;
+      box.select();
+      status("Long-press the text below to copy it, then paste it in our Insta chat 💬");
+      return false;
+    }
   }
 
   $("#send").addEventListener("click", async () => {

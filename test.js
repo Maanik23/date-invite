@@ -22,7 +22,8 @@ assert.equal(dayLabel("2026-12-19"), "Sat 19 Dec");
 
 // The message he receives.
 const msg = buildMessage({ idea: "market", day: "2026-12-19", time: "17:00", food: "Ramen", note: "" });
-assert.equal(msg, "Yes! 🐾 Here's our date:\n• What: Christmas market\n• When: Sat 19 Dec, 17:00\n• Food: Ramen");
-assert.match(buildMessage({ idea: "hike", day: "2026-12-20", time: "flex", food: "Tacos", note: "bring cocoa" }), /time's flexible[\s\S]*Note: bring cocoa/);
+assert.equal(msg, "🐶 YES! It's a date\n\n🍷 What: Christmas market\n📅 When: Saturday 19 December\n⏰ Time: 17:00\n🍜 Food: Ramen");
+const custom = buildMessage({ idea: "hike", day: "2026-12-20", time: "flex", food: "Flammkuchen", note: "bring cocoa" });
+assert.match(custom, /⏰ Time: flexible, you pick\n🍽️ Food: Flammkuchen\n\n💬 bring cocoa$/); // typed food gets a plate, note sits apart
 
 console.log("all good 🐾");
