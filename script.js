@@ -18,13 +18,31 @@ const IDEAS = [
   { id: "skate", icon: "⛸️", title: "Ice skating", desc: "Hand-holding strictly for balance." },
   { id: "shelter", icon: "🐕", title: "Shelter dog walk", desc: "Borrow a good boy for an afternoon stroll." },
   { id: "cinema", icon: "🎬", title: "Cinema & cocoa", desc: "Shared popcorn, opinions about the ending." },
+  { id: "escape", icon: "🔐", title: "Escape room", desc: "Sixty minutes to prove we're a good team." },
+  { id: "karaoke", icon: "🎤", title: "Karaoke", desc: "One duet. Non-negotiable." },
+  { id: "paint", icon: "🎨", title: "Paint & sip", desc: "Questionable art, very good wine." },
+  { id: "stars", icon: "🔭", title: "Stargazing", desc: "Blankets, hot cocoa, the longest nights of the year." },
   { id: "surprise", icon: "✨", title: "Surprise me", desc: "You plan it, I'll show up." },
 ];
 const TIMES = [["12:30", "Lunch"], ["15:00", "Afternoon"], ["17:00", "Lights on ✨"], ["19:00", "Dinner"], ["flex", "I'm flexible"]];
-const FOODS = [["🍕", "Pizza"], ["🍜", "Ramen"], ["🍣", "Sushi"], ["🍔", "Burgers"], ["🌮", "Tacos"], ["🥟", "Dumplings"], ["🧀", "Käsespätzle"], ["🥞", "Crêpes"]];
+const CUISINES = [
+  { id: "indian", icon: "🍛", name: "Indian", dishes: ["Butter chicken", "Biryani", "Masala dosa", "Paneer tikka", "Street-food chaat", "A big thali"] },
+  { id: "japanese", icon: "🍣", name: "Japanese", dishes: ["Sushi", "Ramen", "Katsu curry", "Gyoza", "Okonomiyaki"] },
+  { id: "italian", icon: "🍝", name: "Italian", dishes: ["Pizza", "Fresh pasta", "Risotto", "Lasagne", "Burrata and bread"] },
+  { id: "mexican", icon: "🌮", name: "Mexican", dishes: ["Tacos", "Burritos", "Quesadillas", "Nachos to share", "Enchiladas"] },
+  { id: "thai", icon: "🥥", name: "Thai", dishes: ["Pad thai", "Green curry", "Massaman curry", "Tom yum", "Mango sticky rice"] },
+  { id: "korean", icon: "🍲", name: "Korean", dishes: ["Korean BBQ", "Bibimbap", "Fried chicken", "Tteokbokki", "Kimchi stew"] },
+  { id: "chinese", icon: "🥟", name: "Chinese", dishes: ["Dumplings", "Hot pot", "Dim sum", "Peking duck", "Mapo tofu"] },
+  { id: "vietnamese", icon: "🍜", name: "Vietnamese", dishes: ["Pho", "Banh mi", "Summer rolls", "Bun cha"] },
+  { id: "mezze", icon: "🥙", name: "Middle Eastern", dishes: ["Mezze platter", "Shawarma", "Falafel", "Hummus and warm bread"] },
+  { id: "german", icon: "🥨", name: "German", dishes: ["Käsespätzle", "Schnitzel", "Flammkuchen", "Currywurst"] },
+  { id: "burgers", icon: "🍔", name: "Burgers", dishes: ["Classic cheeseburger", "Smash burger", "Veggie burger", "Loaded fries"] },
+  { id: "dessert", icon: "🧇", name: "Just dessert", dishes: ["Crêpes", "Waffles", "Gelato", "Cheesecake", "Gulab jamun"] },
+];
+const SPICE = [["0", "🥛", "No heat"], ["1", "🌶️", "A little kick"], ["2", "🌶️🌶️", "Proper spicy"], ["3", "🔥", "Bring the fire"]];
 const NO_LINES = ["No", "Are you sure?", "Really sure?", "Think again 🥺", "The puppy is watching", "Last chance!", "That's a bit mean", "Puppy is crying 😢", "Can't catch me", "Just press Yes 🐾"];
 const HOLIDAYS = { "12-24": "Xmas Eve", "12-25": "Christmas", "12-26": "Boxing Day", "12-31": "NYE", "01-01": "New Year" };
-const NEED_HINT = { idea: "Pick a date idea first 🐾", day: "Pick a day first 📅", time: "And a time ⏰", food: "Pick something tasty first 🍜" };
+const NEED_HINT = { idea: "Pick a date idea first 🐾", day: "Pick a day first 📅", time: "And a time ⏰", food: "Pick a cuisine first 🍛" };
 
 const pad = (n) => String(n).padStart(2, "0");
 const fmt = (d, opt) => d.toLocaleDateString("en-GB", opt);
@@ -61,10 +79,17 @@ function pickSpot(view, size, avoid, rand = Math.random) {
   return spot; // tiny screen: accept an overlap rather than loop forever
 }
 
+/** Her food pick as one line: what she typed, or "Indian · Biryani". */
+function foodText(p) {
+  if (p.custom) return { icon: "🍽️", text: p.custom };
+  const c = CUISINES.find((x) => x.id === p.cuisine);
+  return { icon: c.icon, text: p.dish ? `${c.name} · ${p.dish}` : c.name };
+}
+
 /** The text she sends him (Insta DMs show plain text, so layout is emoji + line breaks only). */
 function buildMessage(p) {
   const idea = IDEAS.find((i) => i.id === p.idea) || { icon: "📍", title: p.idea };
-  const food = FOODS.find(([, f]) => f === p.food);
+  const food = foodText(p), spice = SPICE.find(([v]) => v === p.spice);
   const [y, m, d] = p.day.split("-").map(Number);
   return [
     "🐶 YES! It's a date",
@@ -72,7 +97,8 @@ function buildMessage(p) {
     `${idea.icon} What: ${idea.title}`,
     `📅 When: ${fmt(new Date(y, m - 1, d), { weekday: "long", day: "numeric", month: "long" })}`,
     `⏰ Time: ${p.time === "flex" ? "flexible, you pick" : p.time}`,
-    `${food ? food[0] : "🍽️"} Food: ${p.food}`,
+    `${food.icon} Food: ${food.text}`,
+    ...(spice ? [`🌶️ Spice: ${spice[2]}`] : []),
     ...(p.note ? ["", `💬 ${p.note}`] : []),
   ].join("\n");
 }
@@ -83,7 +109,7 @@ function init() {
   // GSAP only decorates: every state change below happens in plain DOM first, so a blocked CDN or reduced motion still works.
   const anim = !!window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const R = anim && gsap.utils.random;
-  const pick = { idea: null, day: null, time: null, food: null, note: "" };
+  const pick = { idea: null, day: null, time: null, cuisine: null, dish: null, spice: null, custom: "", note: "" };
   const yes = $("#yes"), no = $("#no"), slot = $(".no-slot"), askPhoto = $(".ask .arch");
 
   // ---- personalise + hide send options that aren't set up
@@ -104,7 +130,8 @@ function init() {
   add($(".grid-ideas"), "idea", "idea", IDEAS.map((i) => ({ value: i.id, html: `<span class="ico" aria-hidden="true">${i.icon}</span><span class="t">${i.title}</span><span class="d">${i.desc}</span>` })));
   add($(".day-row"), "day", "day", nextDays(new Date(), 21).map((d) => ({ value: d.iso, cls: d.weekend ? "weekend" : "", html: `<span class="wd">${d.wd}</span><span class="dn">${d.day}</span><span class="mo">${d.mon}</span>${d.tag ? `<span class="tag">${d.tag}</span>` : ""}` })));
   add($(".times .chip-row"), "time", "chip", TIMES.map(([t, l]) => ({ value: t, html: t === "flex" ? `<span class="tt">${l}</span>` : `<span class="tt">${t}</span><span class="tl">${l}</span>` })));
-  add($(".foods .chip-row"), "food", "chip", FOODS.map(([e, f]) => ({ value: f, html: `<span aria-hidden="true">${e}</span>${f}` })));
+  add($(".cuisine-row"), "cuisine", "cuisine", CUISINES.map((c) => ({ value: c.id, html: `<span class="ci" aria-hidden="true">${c.icon}</span>${c.name}` })));
+  add($(".spice-row"), "spice", "lvl", SPICE.map(([v, i, l]) => ({ value: v, html: `<span class="si" aria-hidden="true">${i}</span>${l}` })));
 
   $$(".paws").forEach((el) => {
     const n = +el.dataset.step;
@@ -115,20 +142,35 @@ function init() {
 
   // ---- picking
   const hint = (screen, msg) => { const h = screen && $(".hint", screen); if (h) h.textContent = msg; };
-  const other = $("#food-other");
+  const other = $("#food-other"), dishes = $(".dishes"), dishRow = $(".dishes .chip-row");
+  function showDishes(id) {
+    const c = CUISINES.find((x) => x.id === id);
+    pick.dish = null;
+    dishRow.replaceChildren();
+    add(dishRow, "dish", "chip", c.dishes.map((d) => ({ value: d, html: d })));
+    $(".dish-of").textContent = c.name;
+    dishes.hidden = false;
+    if (anim) gsap.from([dishes, ...dishRow.children], { y: 12, opacity: 0, duration: 0.45, stagger: 0.04, ease: "power2.out", clearProps: "all" });
+  }
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (!t.name || !(t.name in pick)) return;
     pick[t.name] = t.value;
-    if (t.name === "food") other.value = "";
+    if (t.name === "cuisine") { other.value = pick.custom = ""; showDishes(t.value); }
+    if (t.name === "spice") {
+      $(".spice-meter").style.setProperty("--lvl", +t.value + 1);
+      if (anim && t.value === "3") burst(t.closest(".opt"), ["🔥", "🌶️"]);
+    }
     hint(t.closest("[data-screen]"), "");
     if (anim) gsap.fromTo(t.closest(".opt"), { scale: 0.94 }, { scale: 1, duration: 0.5, ease: "back.out(3)", clearProps: "transform" });
   });
   other.addEventListener("input", () => {
-    const v = other.value.trim();
-    if (v) $$('input[name="food"]').forEach((r) => (r.checked = false));
-    pick.food = v || null;
-    if (v) hint($("#food"), "");
+    pick.custom = other.value.trim();
+    if (!pick.custom) return;
+    $$('input[name="cuisine"], input[name="dish"]').forEach((r) => (r.checked = false));
+    pick.cuisine = pick.dish = null;
+    dishes.hidden = true;
+    hint($("#food"), "");
   });
 
   // ---- navigation
@@ -157,20 +199,21 @@ function init() {
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]");
     if (!b) return;
-    const missing = (b.dataset.need || "").split(" ").filter((k) => k && !pick[k]);
+    const has = (k) => (k === "food" ? pick.cuisine || pick.custom : pick[k]);
+    const missing = (b.dataset.need || "").split(" ").filter((k) => k && !has(k));
     if (!missing.length) return go(b.dataset.go);
     hint(b.closest("[data-screen]"), NEED_HINT[missing[0]]);
     if (anim) gsap.fromTo(b, { x: -8 }, { x: 0, duration: 0.6, ease: "elastic.out(1, 0.3)", clearProps: "transform" });
   });
 
   // ---- the question
-  function burst(el) {
+  function burst(el, bits = ["🐾", "♥", "✦", "♥"]) {
     const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     for (let i = 0; i < 28; i++) {
       const s = document.createElement("span");
       s.className = "bit";
       s.setAttribute("aria-hidden", "true");
-      s.textContent = ["🐾", "♥", "✦", "♥"][i % 4];
+      s.textContent = bits[i % bits.length];
       s.style.cssText = `left:${cx}px;top:${cy}px;color:${["#f0c36d", "#e2526a", "#f7efe3"][i % 3]}`;
       document.body.append(s);
       const a = R(0, Math.PI * 2), d = R(80, 240), t = R(1, 1.6);
@@ -225,7 +268,8 @@ function init() {
     const idea = IDEAS.find((i) => i.id === pick.idea);
     $("#s-idea").textContent = `${idea.icon} ${idea.title}`;
     $("#s-when").textContent = whenText(pick);
-    $("#s-food").textContent = pick.food;
+    const food = foodText(pick), spice = SPICE.find(([v]) => v === pick.spice);
+    $("#s-food").textContent = `${food.icon} ${food.text}${spice ? ` · ${spice[1]}` : ""}`;
     $("#sent-when").textContent = `See you on ${dayLabel(pick.day)}${pick.time === "flex" ? "" : ` at ${pick.time}`}.`;
     status("");
   }

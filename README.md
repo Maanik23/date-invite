@@ -30,12 +30,13 @@ What you receive looks like this:
 ```
 🐶 YES! It's a date
 
-🍷 What: Christmas market
+🎤 What: Karaoke
 📅 When: Saturday 19 December
-⏰ Time: 17:00
-🍜 Food: Ramen
+⏰ Time: 19:00
+🍛 Food: Indian · Biryani
+🌶️ Spice: Bring the fire
 
-💬 can't wait, bring your gloves
+💬 loser buys dessert
 ```
 
 Any options you fill in also appear as small "or send it via…" links.

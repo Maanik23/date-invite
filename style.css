@@ -179,6 +179,25 @@ legend { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; co
 .chip .tl { color: var(--muted); font-size: .88rem; }
 .chip:has(:checked) .tl { color: var(--ink-muted); }
 
+.cuisine-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cuisine, .lvl {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.2;
+  border-radius: 18px; background: rgba(247, 239, 227, .06); border: 1px solid var(--line);
+}
+.cuisine { min-height: 86px; padding: 10px 6px; font-size: .86rem; font-weight: 600; }
+.cuisine .ci { font-size: 1.75rem; line-height: 1; }
+.dishes legend .dish-of { color: var(--gold); }
+
+.spice-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.lvl { padding: 10px 4px; font-size: .8rem; font-weight: 600; }
+.lvl .si { font-size: 1.3rem; line-height: 1; letter-spacing: -.2em; }
+/* heat meter fills to the chosen level */
+.spice-meter { margin-top: 10px; height: 6px; border-radius: 99px; background: rgba(247, 239, 227, .1); overflow: hidden; }
+.spice-meter i {
+  display: block; height: 100%; background: linear-gradient(90deg, #f7efe3, #f0c36d 30%, #e07a3f 65%, #c42a3f);
+  clip-path: inset(0 calc(100% - var(--lvl, 0) * 25%) 0 0); transition: clip-path .6s var(--ease);
+}
+
 .field { display: flex; flex-direction: column; gap: 8px; font-size: .92rem; color: var(--muted); }
 .opt-label { opacity: .8; }
 .field input, .field textarea {
@@ -245,6 +264,7 @@ footer a { color: var(--cream); }
 /* ---------- larger screens ---------- */
 @media (min-width: 720px) {
   .grid-ideas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cuisine-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .day-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 4px 0; }
   .day { width: auto; }
   .ticket { padding: 28px 28px 24px; --notch: 172px; }

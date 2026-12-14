@@ -99,9 +99,15 @@
         <p class="bubble"><img src="assets/img/treat.webp" alt="" width="44" height="44">The most important question.</p>
       </div>
       <h2 id="food-title" tabindex="-1" data-in>What are we <em>eating?</em></h2>
-      <fieldset class="foods" data-in><legend class="sr-only">Food</legend><div class="chip-row"></div></fieldset>
-      <label class="field" data-in>Or tell me what you're craving
-        <input id="food-other" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Flammkuchen">
+      <fieldset class="cuisines" data-in><legend>Pick a cuisine</legend><div class="cuisine-row"></div></fieldset>
+      <fieldset class="dishes" hidden><legend>Any <span class="dish-of"></span> favourite? <span class="opt-label">(optional)</span></legend><div class="chip-row"></div></fieldset>
+      <fieldset class="spice" data-in>
+        <legend>How spicy? <span class="opt-label">(optional)</span></legend>
+        <div class="spice-row"></div>
+        <div class="spice-meter" aria-hidden="true"><i></i></div>
+      </fieldset>
+      <label class="field" data-in><span>Craving something else? Tell me</span>
+        <input id="food-other" type="text" maxlength="60" autocomplete="off" placeholder="e.g. that ramen place you love">
       </label>
       <div class="nav" data-in>
         <button class="btn btn-ghost" type="button" data-go="when">← Back</button>

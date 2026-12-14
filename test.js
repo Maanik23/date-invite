@@ -21,9 +21,10 @@ assert.equal(days.at(-1).iso, "2027-01-04");
 assert.equal(dayLabel("2026-12-19"), "Sat 19 Dec");
 
 // The message he receives.
-const msg = buildMessage({ idea: "market", day: "2026-12-19", time: "17:00", food: "Ramen", note: "" });
-assert.equal(msg, "🐶 YES! It's a date\n\n🍷 What: Christmas market\n📅 When: Saturday 19 December\n⏰ Time: 17:00\n🍜 Food: Ramen");
-const custom = buildMessage({ idea: "hike", day: "2026-12-20", time: "flex", food: "Flammkuchen", note: "bring cocoa" });
+const msg = buildMessage({ idea: "market", day: "2026-12-19", time: "17:00", cuisine: "indian", dish: "Biryani", spice: "2", custom: "", note: "" });
+assert.equal(msg, "🐶 YES! It's a date\n\n🍷 What: Christmas market\n📅 When: Saturday 19 December\n⏰ Time: 17:00\n🍛 Food: Indian · Biryani\n🌶️ Spice: Proper spicy");
+assert.match(buildMessage({ idea: "karaoke", day: "2026-12-19", time: "19:00", cuisine: "thai", dish: null, spice: null, custom: "", note: "" }), /🥥 Food: Thai$/); // no dish, no spice line
+const custom = buildMessage({ idea: "hike", day: "2026-12-20", time: "flex", cuisine: null, dish: null, spice: null, custom: "Flammkuchen", note: "bring cocoa" });
 assert.match(custom, /⏰ Time: flexible, you pick\n🍽️ Food: Flammkuchen\n\n💬 bring cocoa$/); // typed food gets a plate, note sits apart
 
 console.log("all good 🐾");
