@@ -70,6 +70,9 @@
       </div>
       <h2 id="idea-title" tabindex="-1" data-in>Pick a <em>date idea</em></h2>
       <fieldset class="grid-ideas" data-in><legend class="sr-only">Date idea</legend></fieldset>
+      <label class="field" data-in><span>Got your own idea? Write it here</span>
+        <input id="idea-other" type="text" maxlength="60" autocomplete="off" placeholder="e.g. that rooftop bar in Neukölln">
+      </label>
       <div class="nav" data-in>
         <button class="btn btn-yes" type="button" data-go="when" data-need="idea">Next →</button>
       </div>
@@ -83,7 +86,9 @@
         <p class="bubble"><img src="assets/img/snow.webp" alt="" width="44" height="44">I cleared my calendar.</p>
       </div>
       <h2 id="when-title" tabindex="-1" data-in>When are you <em>free?</em></h2>
-      <fieldset class="days" data-in><legend>Day</legend><div class="day-row"></div></fieldset>
+      <fieldset class="days" data-in><legend>Day</legend><div class="day-row"></div>
+        <label class="field other-day"><span>Busy then? Pick another date</span><input id="day-other" type="date"></label>
+      </fieldset>
       <fieldset class="times" data-in><legend>Time</legend><div class="chip-row"></div></fieldset>
       <div class="nav" data-in>
         <button class="btn btn-ghost" type="button" data-go="idea">← Back</button>
@@ -153,7 +158,8 @@
     <!-- 7 · sent -->
     <section class="screen" id="sent" data-screen hidden aria-labelledby="sent-title">
       <figure class="arch arch-tall" data-in>
-        <img src="assets/img/glow.webp" width="750" height="1000" alt="A golden retriever glowing in warm evening sunlight, looking off into the distance">
+        <img src="assets/img/roses.webp" width="800" height="979" alt="A puppy covered in pink rose petals, wearing a heart-shaped name tag">
+        <figcaption class="sticker">roses, for you <em>🌹</em></figcaption>
       </figure>
       <h1 id="sent-title" tabindex="-1" data-in>It's a <em>date.</em></h1>
       <p class="lede" data-in id="sent-when"></p>
@@ -170,7 +176,8 @@
         <li>Golden retriever puppy: <a href="https://commons.wikimedia.org/wiki/File:Callie_the_golden_retriever_puppy.jpg">MichaelMcPhee</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
         <li>Corgi puppy: <a href="https://commons.wikimedia.org/wiki/File:Fawn_and_white_Welsh_Corgi_puppy_standing_on_rear_legs_and_sticking_out_the_tongue.jpg">Huoadg5888</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
         <li>Dog in the snow: <a href="https://commons.wikimedia.org/wiki/File:%22What%27s_..._this_white_stuff%3F%22_(53475485677).jpg">Patrick Henry</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
-        <li>Golden retrievers (treat, sunset): <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_5767.jpg">Dietmar Rabich</a> and <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_6055.jpg">Dietmar Rabich</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Golden retriever catching a treat: <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_5767.jpg">Dietmar Rabich</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Puppy in rose petals: <a href="https://commons.wikimedia.org/wiki/File:Free_Sugar_Baby_Puppy_Dog_and_Pink_Rose_Petals_Creative_Commons_(2654424594).jpg">Pink Sherbet Photography</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
         <li>All photos via Wikimedia Commons, resized. Font: Instrument Serif (SIL OFL).</li>
       </ul>
     </details>

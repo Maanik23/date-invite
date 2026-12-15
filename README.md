@@ -59,4 +59,4 @@ After a minute or two it's live at `https://<your-username>.github.io/date-invit
 
 ## Credits
 
-Photos from Wikimedia Commons (resized): golden retriever puppy by MichaelMcPhee (CC BY 3.0), corgi puppy by Huoadg5888 (CC0), dog in snow by Patrick Henry (CC BY 2.0), two golden retriever photos by Dietmar Rabich (CC BY-SA 4.0). Links are in the page footer. Font: Instrument Serif (SIL OFL).
+Photos from Wikimedia Commons (resized): golden retriever puppy by MichaelMcPhee (CC BY 3.0), corgi puppy by Huoadg5888 (CC0), dog in snow by Patrick Henry (CC BY 2.0), golden retriever catching a treat by Dietmar Rabich (CC BY-SA 4.0), puppy in rose petals by Pink Sherbet Photography (CC BY 2.0). Links are in the page footer. Font: Instrument Serif (SIL OFL).

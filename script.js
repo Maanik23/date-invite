@@ -11,19 +11,25 @@ const CONFIG = {
 /* ========================================================== */
 
 const IDEAS = [
-  { id: "market", icon: "🍷", title: "Christmas market", desc: "Glühwein, roasted almonds, far too many fairy lights." },
-  { id: "bowling", icon: "🎳", title: "Bowling", desc: "Questionable technique, very strong opinions." },
-  { id: "games", icon: "🎲", title: "Board game café", desc: "Cosy corner. Competitive streak." },
-  { id: "hike", icon: "🥾", title: "Winter hike", desc: "Crisp air, a thermos of cocoa, maybe snow." },
-  { id: "skate", icon: "⛸️", title: "Ice skating", desc: "Hand-holding strictly for balance." },
-  { id: "shelter", icon: "🐕", title: "Shelter dog walk", desc: "Borrow a good boy for an afternoon stroll." },
-  { id: "cinema", icon: "🎬", title: "Cinema & cocoa", desc: "Shared popcorn, opinions about the ending." },
-  { id: "escape", icon: "🔐", title: "Escape room", desc: "Sixty minutes to prove we're a good team." },
-  { id: "karaoke", icon: "🎤", title: "Karaoke", desc: "One duet. Non-negotiable." },
-  { id: "paint", icon: "🎨", title: "Paint & sip", desc: "Questionable art, very good wine." },
-  { id: "stars", icon: "🔭", title: "Stargazing", desc: "Blankets, hot cocoa, the longest nights of the year." },
-  { id: "surprise", icon: "✨", title: "Surprise me", desc: "You plan it, I'll show up." },
+  { group: "Simple & cosy ☕", id: "park", icon: "🌳", title: "Park walk", desc: "Tiergarten, Tempelhofer Feld or along the Spree. Slow steps, long talks." },
+  { group: "Simple & cosy ☕", id: "chai", icon: "☕", title: "Chai & a long chat", desc: "A cosy café, two cups, phones away." },
+  { group: "Simple & cosy ☕", id: "cinema", icon: "🎬", title: "Cinema & cocoa", desc: "Shared popcorn, opinions about the ending." },
+  { group: "Simple & cosy ☕", id: "games", icon: "🎲", title: "Board game café", desc: "Cosy corner. Competitive streak." },
+  { group: "Festive December 🎄", id: "market", icon: "🍷", title: "Christmas market", desc: "Glühwein, roasted almonds, far too many fairy lights." },
+  { group: "Festive December 🎄", id: "skate", icon: "⛸️", title: "Ice skating", desc: "Hand-holding strictly for balance." },
+  { group: "Festive December 🎄", id: "hike", icon: "🥾", title: "Winter hike", desc: "Crisp air, a thermos of cocoa, maybe snow." },
+  { group: "Festive December 🎄", id: "stars", icon: "🔭", title: "Stargazing", desc: "Blankets, hot cocoa, the longest nights of the year." },
+  { group: "Fun & loud 🎉", id: "bollywood", icon: "💃", title: "Bollywood night", desc: "Bhangra, old-school hits, zero shame." },
+  { group: "Fun & loud 🎉", id: "karaoke", icon: "🎤", title: "Karaoke", desc: "One duet. Non-negotiable." },
+  { group: "Fun & loud 🎉", id: "bowling", icon: "🎳", title: "Bowling", desc: "Questionable technique, very strong opinions." },
+  { group: "Fun & loud 🎉", id: "escape", icon: "🔐", title: "Escape room", desc: "Sixty minutes to prove we're a good team." },
+  { group: "Something different ✨", id: "shelter", icon: "🐕", title: "Shelter dog walk", desc: "Borrow a good boy for an afternoon stroll." },
+  { group: "Something different ✨", id: "paint", icon: "🎨", title: "Paint & sip", desc: "Questionable art, very good wine." },
+  { group: "Something different ✨", id: "museum", icon: "🏛️", title: "Museum Island", desc: "A little culture, then Kaffee und Kuchen." },
+  { group: "Something different ✨", id: "surprise", icon: "🎁", title: "Surprise me", desc: "You plan it, I'll show up." },
 ];
+// what she types in "your own idea" shows with a lightbulb
+const ideaOf = (id) => IDEAS.find((i) => i.id === id) || { icon: "💡", title: id };
 const TIMES = [["12:30", "Lunch"], ["15:00", "Afternoon"], ["17:00", "Lights on ✨"], ["19:00", "Dinner"], ["flex", "I'm flexible"]];
 const CUISINES = [
   { id: "indian", icon: "🍛", name: "Indian", dishes: ["Chole bhature", "Amritsari kulche", "Butter chicken with naan", "Dal makhani", "Shahi paneer", "Paneer tikka", "Tandoori platter", "Rajma chawal", "Golgappe and chaat", "Biryani", "Chai and samosa"] },
@@ -88,7 +94,7 @@ function foodText(p) {
 
 /** The text she sends him (Insta DMs show plain text, so layout is emoji + line breaks only). */
 function buildMessage(p) {
-  const idea = IDEAS.find((i) => i.id === p.idea) || { icon: "📍", title: p.idea };
+  const idea = ideaOf(p.idea);
   const food = foodText(p), spice = SPICE.find(([v]) => v === p.spice);
   const [y, m, d] = p.day.split("-").map(Number);
   return [
@@ -125,9 +131,13 @@ function init() {
   $('[data-via="share"]').hidden = !navigator.share;
 
   // ---- options (static data only, so innerHTML is safe; anything she types goes through textContent)
-  const add = (el, name, cls, items) => el.insertAdjacentHTML("beforeend", items.map((o) =>
-    `<label class="opt ${cls} ${o.cls || ""}"><input type="radio" name="${name}" value="${o.value}">${o.html}</label>`).join(""));
-  add($(".grid-ideas"), "idea", "idea", IDEAS.map((i) => ({ value: i.id, html: `<span class="ico" aria-hidden="true">${i.icon}</span><span class="t">${i.title}</span><span class="d">${i.desc}</span>` })));
+  const opts = (name, cls, items) => items.map((o) =>
+    `<label class="opt ${cls} ${o.cls || ""}"><input type="radio" name="${name}" value="${o.value}">${o.html}</label>`).join("");
+  const add = (el, name, cls, items) => el.insertAdjacentHTML("beforeend", opts(name, cls, items));
+  for (const g of new Set(IDEAS.map((i) => i.group))) {
+    const cards = opts("idea", "idea", IDEAS.filter((i) => i.group === g).map((i) => ({ value: i.id, html: `<span class="ico" aria-hidden="true">${i.icon}</span><span class="t">${i.title}</span><span class="d">${i.desc}</span>` })));
+    $(".grid-ideas").insertAdjacentHTML("beforeend", `<p class="group-title">${g}</p><div class="idea-row">${cards}</div>`);
+  }
   add($(".day-row"), "day", "day", nextDays(new Date(), 21).map((d) => ({ value: d.iso, cls: d.weekend ? "weekend" : "", html: `<span class="wd">${d.wd}</span><span class="dn">${d.day}</span><span class="mo">${d.mon}</span>${d.tag ? `<span class="tag">${d.tag}</span>` : ""}` })));
   add($(".times .chip-row"), "time", "chip", TIMES.map(([t, l]) => ({ value: t, html: t === "flex" ? `<span class="tt">${l}</span>` : `<span class="tt">${t}</span><span class="tl">${l}</span>` })));
   add($(".cuisine-row"), "cuisine", "cuisine", CUISINES.map((c) => ({ value: c.id, html: `<span class="ci" aria-hidden="true">${c.icon}</span>${c.name}` })));
@@ -156,6 +166,7 @@ function init() {
     const t = e.target;
     if (!t.name || !(t.name in pick)) return;
     pick[t.name] = t.value;
+    if (own[t.name]) own[t.name].value = "";
     if (t.name === "cuisine") { other.value = pick.custom = ""; showDishes(t.value); }
     if (t.name === "spice") {
       $(".spice-meter").style.setProperty("--lvl", +t.value + 1);
@@ -163,6 +174,16 @@ function init() {
     }
     hint(t.closest("[data-screen]"), "");
     if (anim) gsap.fromTo(t.closest(".opt"), { scale: 0.94 }, { scale: 1, duration: 0.5, ease: "back.out(3)", clearProps: "transform" });
+  });
+  // her own idea / another date: typing replaces the cards (a card tap clears the field, above)
+  const own = { idea: $("#idea-other"), day: $("#day-other") };
+  own.day.min = nextDays(new Date(), 1)[0].iso;
+  own.day.max = nextDays(new Date(), 120)[119].iso;
+  for (const [key, input] of Object.entries(own)) input.addEventListener("input", () => {
+    pick[key] = (input.checkValidity() && input.value.trim()) || null; // a typed past date fails min, so it doesn't count
+    if (!pick[key]) return;
+    $$(`input[name="${key}"]`).forEach((r) => (r.checked = false));
+    hint(input.closest("[data-screen]"), "");
   });
   other.addEventListener("input", () => {
     pick.custom = other.value.trim();
@@ -190,6 +211,7 @@ function init() {
       window.scrollTo(0, 0);
       $("h1, h2", next).focus({ preventScroll: true });
       if (anim) enter(next);
+      if (anim && id === "sent") roses();
       busy = false;
     };
     busy = true;
@@ -224,6 +246,21 @@ function init() {
     }
   }
   yes.addEventListener("click", () => { if (anim) burst(yes); go("yay"); });
+
+  /** Rose petals (and a few roses) drift down once the date is set. */
+  function roses() {
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement("i");
+      p.className = i % 5 ? "petal" : "petal rose";
+      if (!(i % 5)) p.textContent = "🌹";
+      p.setAttribute("aria-hidden", "true");
+      document.body.append(p);
+      const t = R(4.5, 7.5), wait = R(0, 2.5);
+      gsap.set(p, { x: R(0, innerWidth), y: -40, rotation: R(0, 360), scale: R(0.7, 1.25) });
+      gsap.to(p, { y: innerHeight + 60, duration: t, delay: wait, ease: "none", onComplete: () => p.remove() });
+      gsap.to(p, { x: "+=" + R(-90, 90), rotation: "+=" + R(180, 540), duration: t, delay: wait, ease: "sine.inOut" });
+    }
+  }
 
   let dodges = 0;
   function dodge(e) {
@@ -265,7 +302,7 @@ function init() {
 
   // ---- summary + sending
   function fillSummary() {
-    const idea = IDEAS.find((i) => i.id === pick.idea);
+    const idea = ideaOf(pick.idea);
     $("#s-idea").textContent = `${idea.icon} ${idea.title}`;
     $("#s-when").textContent = whenText(pick);
     const food = foodText(pick), spice = SPICE.find(([v]) => v === pick.spice);
