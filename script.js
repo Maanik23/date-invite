@@ -19,7 +19,7 @@ const IDEAS = [
   { group: "Festive December 🎄", id: "skate", icon: "⛸️", title: "Ice skating", desc: "Hand-holding strictly for balance." },
   { group: "Festive December 🎄", id: "hike", icon: "🥾", title: "Winter hike", desc: "Crisp air, a thermos of cocoa, maybe snow." },
   { group: "Festive December 🎄", id: "stars", icon: "🔭", title: "Stargazing", desc: "Blankets, hot cocoa, the longest nights of the year." },
-  { group: "Fun & loud 🎉", id: "bollywood", icon: "💃", title: "Bollywood night", desc: "Bhangra, old-school hits, zero shame." },
+  { group: "Fun & loud 🎉", id: "club", icon: "🪩", title: "Clubbing or a rave", desc: "Berlin nights, loud music, dancing till late." },
   { group: "Fun & loud 🎉", id: "karaoke", icon: "🎤", title: "Karaoke", desc: "One duet. Non-negotiable." },
   { group: "Fun & loud 🎉", id: "bowling", icon: "🎳", title: "Bowling", desc: "Questionable technique, very strong opinions." },
   { group: "Fun & loud 🎉", id: "escape", icon: "🔐", title: "Escape room", desc: "Sixty minutes to prove we're a good team." },
